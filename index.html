@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oliver A. Delos Santos | Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            primary: '#3b82f6',
+                            accent: '#f59e0b',
+                            light: '#f8fafc'
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://www.transparenttextures.com/patterns/cubes.png')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6; 
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb; 
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+
+        /* Text Gradient */
+        .text-gradient {
+            background: linear-gradient(to right, #60a5fa, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Image Hover Zoom */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom-container img {
+            transition: transform 0.5s ease;
+        }
+        .img-zoom-container:hover img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-brand-light font-sans overflow-x-hidden selection:bg-brand-accent selection:text-brand-dark">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-bold tracking-tighter text-white">
+                        OLIVER<span class="text-brand-primary">.DS</span>
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-brand-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#about" class="hover:text-brand-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">About</a>
+                        <a href="#talents" class="hover:text-brand-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Talents</a>
+                        <a href="#family" class="hover:text-brand-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Family</a>
+                        <a href="#connect" class="bg-brand-primary hover:bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-medium transition-all shadow-lg shadow-blue-500/30">Connect</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-brand-dark border-b border-gray-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#talents" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Talents</a>
+                <a href="#family" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Family</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+            <div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-[-10%] left-[-5%] w-96 h-96 bg-amber-500/20 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right" data-aos-duration="1000">
+                <div class="inline-block px-4 py-1 mb-4 text-xs font-semibold tracking-wider text-brand-accent uppercase bg-brand-accent/10 rounded-full border border-brand-accent/20">
+                    Sepak Takraw Player & Artist
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                    Hi, I'm <span class="text-gradient">Oliver</span><br>
+                    <span class="text-white">Delos Santos</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 mb-8 max-w-lg leading-relaxed">
+                    A 30-year-old creative from Midsayap, Cotabato. I bring the vibes through music, dance, and sports. Welcome to my digital space!
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#connect" class="px-8 py-4 bg-brand-primary hover:bg-blue-600 text-white rounded-full font-semibold transition-all shadow-lg shadow-blue-500/30 flex items-center gap-2">
+                        <i class="fab fa-facebook-f"></i> Let's Connect
+                    </a>
+                    <a href="#talents" class="px-8 py-4 glass hover:bg-white/10 text-white rounded-full font-semibold transition-all flex items-center gap-2">
+                        <i class="fas fa-play"></i> My Skills
+                    </a>
+                </div>
+                
+                <div class="mt-12 flex items-center gap-6 text-gray-400">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-map-marker-alt text-brand-accent"></i>
+                        <span class="text-sm">Upper Glad 1, Midsayap</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-heart text-red-500"></i>
+                        <span class="text-sm">Married</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative flex justify-center" data-aos="fade-left" data-aos-duration="1000">
+                <div class="relative w-80 h-80 md:w-[500px] md:h-[500px]">
+                    <!-- Decorative Circles -->
+                    <div class="absolute inset-0 border-2 border-brand-primary/30 rounded-full animate-[spin_10s_linear_infinite]"></div>
+                    <div class="absolute inset-4 border-2 border-dashed border-brand-accent/30 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+                    
+                    <!-- Profile Image -->
+                    <div class="absolute inset-8 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl img-zoom-container">
+                        <!-- Using the provided solo image as the hero profile -->
+                        <img src="15.jpg" 
+                             alt="Oliver Delos Santos" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://placehold.co/500x500/1e293b/FFF?text=Oliver+Delos+Santos'">
+                    </div>
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute bottom-10 right-0 md:right-10 bg-white text-brand-dark px-4 py-2 rounded-lg shadow-xl font-bold flex items-center gap-2 animate-bounce">
+                        <i class="fas fa-laugh-beam text-yellow-500 text-xl"></i>
+                        <span>Good Vibes Only!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-slate-900/50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-brand-primary font-semibold tracking-wide uppercase text-sm">Who I Am</h2>
+                <h3 class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
+                    More Than Just A Player
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass p-8 rounded-2xl glass-card transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-blue-500/20 rounded-xl flex items-center justify-center mb-6 text-blue-400 text-2xl">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">The Local</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        Proudly residing in <span class="text-brand-accent font-semibold">Upper Glad 1, Habitat, Midsayap Cotabato</span>, Philippines. I represent the vibrant culture and warmth of my hometown.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass p-8 rounded-2xl glass-card transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-pink-500/20 rounded-xl flex items-center justify-center mb-6 text-pink-400 text-2xl">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Family Man</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        Happily married to my beautiful wife <span class="text-pink-400 font-semibold">Chinlou Sadava</span> and a proud father to my lovely daughter <span class="text-pink-400 font-semibold">Zeph Yzelle</span>. They are my biggest inspiration.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass p-8 rounded-2xl glass-card transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-amber-500/20 rounded-xl flex items-center justify-center mb-6 text-amber-400 text-2xl">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">The Vibe</h4>
+                    <p class="text-gray-400 leading-relaxed">
+                        I'm known for being a <span class="text-brand-accent font-semibold">funny person with good vibes</span>. Life is too short to be serious all the time. I bring energy and laughter wherever I go.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Talents Section -->
+    <section id="talents" class="py-24 relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/5 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12" data-aos="fade-right">
+                <div>
+                    <h2 class="text-brand-primary font-semibold tracking-wide uppercase text-sm">My Arsenal</h2>
+                    <h3 class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
+                        Skills & Talents
+                    </h3>
+                </div>
+                <p class="text-gray-400 mt-4 md:mt-0 max-w-md text-right">
+                    A diverse set of skills honed through passion and dedication.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Talent 1: Dancing -->
+                <div class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="absolute inset-0 bg-gradient-to-br from-purple-600 to-blue-600 opacity-90 transition-opacity group-hover:opacity-100"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+                        <i class="fas fa-person-running text-5xl mb-4 transform group-hover:scale-110 transition-transform duration-300"></i>
+                        <h4 class="text-2xl font-bold mb-2">Dancing</h4>
+                        <p class="text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
+                            Moving to the rhythm with passion and style.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Talent 2: Singing -->
+                <div class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="absolute inset-0 bg-gradient-to-br from-pink-600 to-red-600 opacity-90 transition-opacity group-hover:opacity-100"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+                        <i class="fas fa-microphone-lines text-5xl mb-4 transform group-hover:scale-110 transition-transform duration-300"></i>
+                        <h4 class="text-2xl font-bold mb-2">Singing</h4>
+                        <p class="text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
+                            Expressing emotions through powerful vocals.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Talent 3: Instruments -->
+                <div class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="absolute inset-0 bg-gradient-to-br from-amber-500 to-orange-600 opacity-90 transition-opacity group-hover:opacity-100"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+                        <i class="fas fa-guitar text-5xl mb-4 transform group-hover:scale-110 transition-transform duration-300"></i>
+                        <h4 class="text-2xl font-bold mb-2">Instruments</h4>
+                        <p class="text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
+                            Creating melodies and harmonies.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Talent 4: Sepak Takraw -->
+                <div class="group relative h-64 rounded-2xl overflow-hidden cursor-pointer" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="absolute inset-0 bg-gradient-to-br from-emerald-500 to-teal-600 opacity-90 transition-opacity group-hover:opacity-100"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+                        <i class="fas fa-volleyball text-5xl mb-4 transform group-hover:scale-110 transition-transform duration-300"></i>
+                        <h4 class="text-2xl font-bold mb-2">Sepak Takraw</h4>
+                        <p class="text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
+                            National sport athlete with agility and power.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family Gallery Section -->
+    <section id="family" class="py-24 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-brand-primary font-semibold tracking-wide uppercase text-sm">My World</h2>
+                <h3 class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
+                    Family & Memories
+                </h3>
+                <p class="mt-4 text-gray-400 max-w-2xl mx-auto">
+                    The people who make life worth living. Chinlou, Zeph Yzelle, and the moments we share.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[300px]">
+                <!-- Image 1: The Couple -->
+                <div class="relative group overflow-hidden rounded-2xl md:col-span-2 lg:col-span-1" data-aos="fade-up">
+                    <img src="14.jpg" 
+                         alt="Oliver and Chinlou" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                         onerror="this.src='https://placehold.co/600x400/1e293b/FFF?text=Oliver+%26+Chinlou'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-semibold">Oliver & Chinlou</p>
+                    </div>
+                </div>
+
+                <!-- Image 2: Family in Car -->
+                <div class="relative group overflow-hidden rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+                    <img src="13.jpg" 
+                         alt="Family in Car" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                         onerror="this.src='https://placehold.co/400x400/1e293b/FFF?text=Family+Trip'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-semibold">Road Trip Vibes</p>
+                    </div>
+                </div>
+
+                <!-- Image 3: The Three -->
+                <div class="relative group overflow-hidden rounded-2xl md:row-span-2" data-aos="fade-up" data-aos-delay="200">
+                    <img src="16.jpg" 
+                         alt="Oliver, Chinlou and Zeph" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                         onerror="this.src='https://placehold.co/400x600/1e293b/FFF?text=Family+Portrait'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-semibold">The Delos Santos Family</p>
+                    </div>
+                </div>
+
+                <!-- Image 4: Party -->
+                <div class="relative group overflow-hidden rounded-2xl" data-aos="fade-up" data-aos-delay="300">
+                    <img src="12.jpg" 
+                         alt="Party" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                         onerror="this.src='https://placehold.co/400x400/1e293b/FFF?text=Celebration'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-semibold">Celebrations</p>
+                    </div>
+                </div>
+
+                 <!-- Image 5: Solo -->
+                 <div class="relative group overflow-hidden rounded-2xl" data-aos="fade-up" data-aos-delay="400">
+                    <img src="15.jpg" 
+                         alt="Solo" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                         onerror="this.src='https://placehold.co/400x400/1e293b/FFF?text=Solo+Shot'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <p class="text-white font-semibold">Just Me</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect / CTA Section -->
+    <section id="connect" class="py-24 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass rounded-3xl p-8 md:p-16 text-center relative overflow-hidden" data-aos="zoom-in">
+                <!-- Decorative blobs -->
+                <div class="absolute top-0 left-0 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+                <div class="absolute bottom-0 right-0 w-64 h-64 bg-amber-500/20 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+
+                <div class="relative z-10">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Let's Connect!</h2>
+                    <p class="text-gray-300 text-lg mb-10 max-w-2xl mx-auto">
+                        Want to know more about my music, my Sepak Takraw journey, or just want to share some good vibes? Hit me up on Facebook!
+                    </p>
+                    
+                    <a href="https://www.facebook.com/share/1bVdwa3AJj/" target="_blank" class="inline-flex items-center gap-3 px-10 py-5 bg-[#1877F2] hover:bg-[#166fe5] text-white text-xl font-bold rounded-full transition-all transform hover:scale-105 shadow-2xl shadow-blue-600/40">
+                        <i class="fab fa-facebook text-2xl"></i>
+                        <span>Follow Jundi DS</span>
+                    </a>
+
+                    <div class="mt-12 flex justify-center gap-8 text-gray-400">
+                        <div class="text-center">
+                            <i class="fas fa-envelope text-2xl mb-2 text-brand-accent"></i>
+                            <p class="text-sm">Message Me</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-share-nodes text-2xl mb-2 text-brand-accent"></i>
+                            <p class="text-sm">Share Profile</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-heart text-2xl mb-2 text-brand-accent"></i>
+                            <p class="text-sm">Like Posts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="text-xl font-bold text-white">OLIVER<span class="text-brand-primary">.DS</span></span>
+                <p class="text-gray-500 text-sm mt-1">© 2024 Oliver A. Delos Santos. All rights reserved.</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="https://www.facebook.com/share/1bVdwa3AJj/" target="_blank" class="text-gray-400 hover:text-[#1877F2] transition-colors text-xl">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <!-- Placeholders for future expansion -->
+                <a href="#" class="text-gray-400 hover:text-pink-500 transition-colors text-xl"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors text-xl"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animate On Scroll
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+                nav.classList.replace('bg-opacity-0', 'bg-opacity-90'); // If you want it to get solid
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
